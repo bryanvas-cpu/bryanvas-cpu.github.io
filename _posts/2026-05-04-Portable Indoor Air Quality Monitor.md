@@ -71,6 +71,40 @@ The firmware is a state machine on the ESP32:
 4. **Alerts:** LED and buzzer warnings at PM2.5 of 60 and 120 µg/m³ (based on the CPCB 24-hour limit) and CO2 above 1,000 ppm (a ventilation warning).
 5. **Menu and calibration:** settings (data rate, Wi-Fi, SD card) and calibration from the device's own screen and buttons.
 
+<div style="margin-bottom: 24px;">
+  <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+    <div id="aqism-setup-video" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></div>
+  </div>
+  <div style="text-align: center; margin-top: 8px; font-weight: bold;">Connection setup, played at 2× speed (<a href="https://youtu.be/l7lVcnJkFJk">watch on YouTube</a>)</div>
+</div>
+
+<script>
+  // Embed the connection-setup video and play it at 2x speed (YouTube IFrame API).
+  (function () {
+    var tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+    window.onYouTubeIframeAPIReady = function () {
+      new YT.Player('aqism-setup-video', {
+        videoId: 'l7lVcnJkFJk',
+        width: '100%',
+        height: '100%',
+        playerVars: { rel: 0, playsinline: 1 },
+        events: {
+          onReady: function (e) { e.target.setPlaybackRate(2); },
+          onStateChange: function (e) {
+            // Set 2x once on the first play; the viewer can still change the speed afterwards.
+            if (e.data === YT.PlayerState.PLAYING && !e.target.__speedSet) {
+              e.target.__speedSet = true;
+              e.target.setPlaybackRate(2);
+            }
+          }
+        }
+      });
+    };
+  })();
+</script>
+
 ## On-Device Calibration
 
 One of the most practical features: calibration needs no computer and no return to the manufacturer.

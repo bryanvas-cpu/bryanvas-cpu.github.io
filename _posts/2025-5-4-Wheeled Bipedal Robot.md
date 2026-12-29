@@ -26,6 +26,18 @@ image: assets/images/Wheeled_Biped/SIM.png # Feature image for the post
   <div style="text-align: center; margin-top: 8px; font-weight: bold;">PID balance control on the hardware, driven with a PS4 controller (<a href="https://www.youtube.com/watch?v=-MBwY_KK5Sk">watch on YouTube</a>)</div>
 </div>
 
+<div style="margin-bottom: 24px;">
+  <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+    <iframe src="https://www.youtube.com/embed/uOHhxvVb0Jg"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+    </iframe>
+  </div>
+  <div style="text-align: center; margin-top: 8px; font-weight: bold;">Balancing and driving on the road (<a href="https://youtu.be/uOHhxvVb0Jg">watch on YouTube</a>)</div>
+</div>
+
 <div style="display: flex; justify-content: center; margin-bottom: 24px;">
   <div style="max-width: 420px; width: 100%;">
     <img src="assets/images/Wheeled_Biped/biped_final.jpeg" alt="The finished wheeled bipedal robot" style="width: 100%; height: auto; border-radius: 8px;">
