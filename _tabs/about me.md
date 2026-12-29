@@ -21,12 +21,21 @@ order: 4
 
 ## Brief Introduction
 
-Welcome! My name is [Bryan](https://github.com/bryanvas-cpu), and I am a robotics enthusiast, software developer, and an avid learner. This space serves as my platform to share projects, insights, and knowledge as I explore the intersections of technology, innovation, and creativity.
+Welcome! My name is [Bryan](https://github.com/bryanvas-cpu). I am a robotics engineer who enjoys building complete systems: the simulation, the electronics, the firmware and the hardware, and then making them work together in the real world. This space is where I share my projects and what I learned while building them.
 
-My primary areas of expertise include:
-- **Robotics Engineering**: Design, and Testing autonomous systems for real-world applications.
-- **Software Development**: Crafting innovative solutions using modern programming languages, Machine Learning, and Artificial Intelligence.
-- **Open-Source Contributions**: Sharing code and collaborating with a global community.
+**Currently:** Robotics Engineer at **[Arham Oil](https://arhamoil.com/)**, Ahmedabad (since April 2026), where I am the engineer on a tethered inspection ROV. My work covers its simulation (vehicle, tether, sensors and electronics), the circuit boards and firmware, the onboard software, and the hardware-in-the-loop testing that ties the simulation to the real thrusters.
+
+**Education:** B.Tech in Environmental Engineering, IIT (ISM) Dhanbad (Class of 2026).
+
+<div style="margin: 20px 0;">
+  <a href="{{ '/assets/files/Resume_Bryan_Vas.pdf' | relative_url }}" target="_blank" class="btn" style="background-color: #2e7d32; color: white; border-radius: 15px; padding: 10px 18px; border: 2px solid #1b5e20; font-weight: bold;">📄 View / Download my Resume (PDF)</a>
+</div>
+
+My primary areas of work:
+- **Robotics and control:** simulation, state estimation, PID / LQR control and thrust allocation for real robots.
+- **Embedded systems and electronics:** ESP32 firmware, CAN and RF links, PCB design and system wiring.
+- **Simulation and sim-to-real:** physics simulators (PyBullet, Isaac Sim / Gym, Gazebo), hardware-in-the-loop testing and fitting models to measured data.
+- **Software and machine learning:** Python and C++, ROS2, deep reinforcement learning and computer vision.
 
 I believe that continuous learning and collaboration are key to shaping the future. Technology is more than just a tool; it is a catalyst for solving problems, connecting people, and driving meaningful change.
 
@@ -35,15 +44,19 @@ I believe that continuous learning and collaboration are key to shaping the futu
 
 ---
 
----
-
 # My Journey
 
-I embarked on my journey into robotics during my first year at IIT Dhanbad. This was when I quickly gained proficiency in a wide range of tools, including [ROS2](https://docs.ros.org/en/foxy/_downloads/2a9c64e08982f3709e23d20e5dc9f294/ros2-brochure-ltr-web.pdf), [Simulations](https://developer.download.nvidia.com/video/gputechconf/gtc/2019/presentation/s9918-isaac-gym.pdf), Control and Hardware Interfacing, and [Kinematics](https://en.wikipedia.org/wiki/Kinematics). Throughout this time, I built a strong foundation in the essential technologies that drive modern robotics.
+I started my journey into robotics in my first year at IIT Dhanbad, learning [ROS2](https://docs.ros.org/en/foxy/_downloads/2a9c64e08982f3709e23d20e5dc9f294/ros2-brochure-ltr-web.pdf), [simulation](https://developer.download.nvidia.com/video/gputechconf/gtc/2019/presentation/s9918-isaac-gym.pdf), control, hardware interfacing and [kinematics](https://en.wikipedia.org/wiki/Kinematics), the foundations of modern robotics.
 
-In my second year, I was fortunate to be recognized by Professor [Shikha Singh](https://iitism.irins.org/profile/215120), under whom I had the opportunity to work for three months developing a prototype [UMV](https://bryanvas-cpu.github.io/posts/Unmanned-Vehicle/). This experience further deepened my knowledge and provided me with valuable insights into the field.
+In my second year, I worked for three months under Professor [Shikha Singh](https://iitism.irins.org/profile/215120), developing a prototype [unmanned vehicle](/posts/Unmanned-Vehicle/) for battery health monitoring.
 
-Since then, I have developed a strong interest in, [Vision based Machine Learning](https://en.wikipedia.org/wiki/Category:Learning_in_computer_vision),and [Deep Reinforcement learning](https://en.wikipedia.org/wiki/Deep_reinforcement_learning)-based models, and I am currently applying these techniques in my work on a Hexapod project, where I continue to explore and refine my skills in this exciting area of robotics.
+I then built a [hexapod](/posts/Hexapod/) that learns to walk with deep reinforcement learning in Isaac Gym, with its own ROS2 framework and hardware, and in 2025 did a research internship in New Taipei City, Taiwan, under Prof. Ping-Lang Yen, designing and controlling an adaptive 6-DOF industrial robotic gripper (Isaac Sim, Kinova ROS2 Kortex).
+
+My [wheeled bipedal robot](/posts/Wheeled-Bipedal-Robot/) went from an LQR controller in simulation to a finished robot in January 2026: it balances with a cascaded PID controller on an ESP32 and is driven with a PS4 controller over an RF link.
+
+For my B.Tech final year project, I designed and built [AQISM](/posts/Portable-Indoor-Air-Quality-Monitor/), a portable, low-cost indoor air quality monitor with on-device calibration and GSM / Wi-Fi cloud upload, and validated it against commercial monitors and a research-grade GRIMM aerosol spectrometer.
+
+Since April 2026, I have been working at Arham Oil on the inspection ROV, bringing simulation, electronics, firmware and real hardware together.
 
 ---
 
@@ -61,7 +74,8 @@ If you are interested in my work or wish to collaborate, feel free to reach out 
 
 [![GitHub](https://img.icons8.com/ios-filled/50/000000/github.png)](https://github.com/bryanvas-cpu){: .btn .btn-info target="_blank" style="margin-right: 20px; background-color: #55407c; color: white; border-radius: 15px; padding: 10px; border: 2px solid #7a4d9e; outline: 3px solid #6a3e85;"}
 [![LinkedIn](https://img.icons8.com/ios-filled/50/000000/linkedin.png)](https://www.linkedin.com/in/bryan-vas-0bb718284){: .btn .btn-info target="_blank" style="margin-right: 20px; background-color: #2f6fc1; color: white; border-radius: 15px; padding: 10px; border: 2px solid #1e5f8c; outline: 3px solid #1a4d78;"}
-[![Email](https://img.icons8.com/ios-filled/50/000000/email.png)](mailto:bryanvas25@gmail.com){: .btn .btn-info target="_blank" style="background-color: #b52c2c; color: white; border-radius: 15px; padding: 10px; border: 2px solid #9b2a2a; outline: 3px solid #7a2323;"}
+[![Email](https://img.icons8.com/ios-filled/50/000000/email.png)](mailto:bryanvas25@gmail.com){: .btn .btn-info target="_blank" style="margin-right: 20px; background-color: #b52c2c; color: white; border-radius: 15px; padding: 10px; border: 2px solid #9b2a2a; outline: 3px solid #7a2323;"}
+[![Resume](https://img.icons8.com/ios-filled/50/000000/resume.png)]({{ '/assets/files/Resume_Bryan_Vas.pdf' | relative_url }}){: .btn .btn-info target="_blank" style="background-color: #2e7d32; color: white; border-radius: 15px; padding: 10px; border: 2px solid #1b5e20; outline: 3px solid #1a4d1c;"}
 
 
 ---
