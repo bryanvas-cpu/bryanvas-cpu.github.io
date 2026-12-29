@@ -4,6 +4,11 @@ icon: fas fa-info-circle
 order: 4
 ---
 
+<div style="text-align: center; margin: 10px auto 28px; max-width: 640px;">
+  <div style="font-size: 1.5rem; font-style: italic; line-height: 1.4;">&ldquo;The best way to predict the future is to invent it.&rdquo;</div>
+  <div style="margin-top: 8px; opacity: 0.75;">&mdash; Alan Kay</div>
+</div>
+
 ## A Visual Perspective
 
 <div style="display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 20px;">
@@ -38,9 +43,6 @@ My primary areas of work:
 - **Software and machine learning:** Python and C++, ROS2, deep reinforcement learning and computer vision.
 
 I believe that continuous learning and collaboration are key to shaping the future. Technology is more than just a tool; it is a catalyst for solving problems, connecting people, and driving meaningful change.
-
-> *"The best way to predict the future is to invent it."*  
-> — Alan Kay
 
 ---
 
