@@ -1,6 +1,6 @@
 ---
 title: "Wheeled Bipedal Robot"
-description: Design, Implementation, Simulation, Testing
+description: Design, Simulation, Hardware and PID Balance Control (Completed)
 date: 2025-5-4
 categories: [Simulation, Robotics, Control]
 tags: [robotics, simulation, dynamic, hardware]
@@ -8,22 +8,59 @@ author: "Bryan Vas"
 image: assets/images/Wheeled_Biped/SIM.png # Feature image for the post
 ---
 
-# LQR based Wheeled Bipedal Robot: Design, Implementation in Simulation
+# Wheeled Bipedal Robot: Design, Simulation and Hardware
 
-This project implements a Linear Quadratic Regulator (LQR) for a wheeled bipedal robot in simulation. As an optimal state-feedback controller, LQR utilizes a system model and offers improved performance over traditional PID controllers, ensuring better stability and control efficiency.
+**Status: Completed.** The robot balances on its two wheels on real hardware, using a cascaded PID controller on an ESP32, and is driven with a PS4 controller over an RF serial link. An LQR controller was first developed and tested in simulation (PyBullet).
 
-**Current Progress:**
+## The Finished Robot
 
-- Simulation environment established in pybullet. 
-- Hardware has been acquired.
-- Assembly and transfering simulation to real world is in progress.
+<div style="margin-bottom: 24px;">
+  <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+    <iframe src="https://www.youtube.com/embed/-MBwY_KK5Sk"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+    </iframe>
+  </div>
+  <div style="text-align: center; margin-top: 8px; font-weight: bold;">PID balance control on the hardware, driven with a PS4 controller (<a href="https://www.youtube.com/watch?v=-MBwY_KK5Sk">watch on YouTube</a>)</div>
+</div>
 
-## esp32 Based Controller
+<div style="display: flex; justify-content: center; margin-bottom: 24px;">
+  <div style="max-width: 420px; width: 100%;">
+    <img src="assets/images/Wheeled_Biped/biped_final.jpeg" alt="The finished wheeled bipedal robot" style="width: 100%; height: auto; border-radius: 8px;">
+    <div style="text-align: center; margin-top: 8px; font-weight: bold;">The finished robot</div>
+  </div>
+</div>
 
-esp32 developmnet module has beeen used here, for all communication, and computational needs.
+## Hardware Controller (PID)
 
-### Simulation in PyBullet Simulator:
-<!-- Full-width video -->
+The firmware (`BIPED_ISM`) runs on an ESP32 under FreeRTOS, split into three loops:
+- **IMU loop, ~3 kHz:** ISM330DHCX IMU over SPI, with gyro bias calibration and exponential filtering. The newest sample is handed to the controller through a one-slot FreeRTOS queue.
+- **Balance control task, ~1 kHz:** a cascaded PID controller.
+- **Leg task, ~100 Hz:** inverse kinematics of the legs.
+
+**Balance control**
+- An outer **velocity PID** turns the commanded speed into a target pitch angle (limited to ±3°).
+- An inner **pitch PID** (derivative taken from the gyro rate, clamped integral) outputs a wheel acceleration. This is integrated into wheel speed for the two stepper motors (MKS TMC2160-OC drivers, 12,800 microsteps per revolution).
+- **Gain scheduling:** the pitch gains are reduced linearly as the robot lowers its body, since a shorter robot needs softer control.
+- **Turning:** a filtered differential wheel-speed feed-forward from the commanded turn rate.
+
+**Legs**
+- Two servos per leg, driven through a PCA9685 PWM driver.
+- Closed-form inverse kinematics of the leg linkage sets the body height (200–330 mm) and the body roll (by shortening one leg).
+- A fitted, height-dependent fore/aft offset keeps the wheels under the centre of mass at every height.
+
+## Wireless Control
+
+- Driven with a **PS4 (DualShock 4) controller**. Commands are sent over an **HC-12 RF serial link** as simple text lines.
+- The controller sets speed, turn rate, body height, roll and pitch, and arms or disarms the robot (hold for 1 s; while disarmed, all commands fade to zero).
+- **Live PID tuning from the controller:** the gains can be nudged with buttons while the robot balances, and the current gains are sent back over the same radio link at about 50 Hz.
+
+## Simulation in PyBullet (LQR)
+
+Before the hardware, a Linear Quadratic Regulator (LQR) was implemented for the robot in simulation. As an optimal state-feedback controller, LQR uses a model of the system and offers improved performance over traditional PID controllers.
+
 <!-- Full-width video with label -->
 <div style="margin-bottom: 24px;">
   <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden;">
@@ -63,18 +100,14 @@ esp32 developmnet module has beeen used here, for all communication, and computa
   </div>
 </div>
 
-
-
 ### Overview
 
 - The 3 videos shown above display the implementations of LQR, in both perfect world, and real world scenarios.
 - Real world scenario is achieved by adding gaussian noise to all sensor readings.
-- 3 filters have been implemented, namely: low pass(exponential average) filter, moving average filter, and median filter. here: LPF + MA filter has been found to give best results.
+- 3 filters have been implemented, namely: low pass (exponential average) filter, moving average filter, and median filter. Here, the LPF + MA filter has been found to give the best results.
 
-## Technical Details
+## Build and Test Setup
 
-### Hardware
-- **In development**
 <!-- BEGIN responsive image grid -->
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
   <div style="flex: 1 1 22%; min-width: 150px;">
@@ -92,21 +125,16 @@ esp32 developmnet module has beeen used here, for all communication, and computa
 </div>
 <!-- END responsive image grid -->
 
+## Software
 
-### Software
-- **Programming Language:** Python, embedded C.
+- **Programming languages:** Python (simulation), C++ (ESP32 firmware, Arduino + FreeRTOS).
 
-#### Source Code
+### Source Code
 
-The complete codebase and documentation are available on [GitHub](https://github.com/bryanvas-cpu/Ashsish_Biped)
+- **Hardware firmware (PID controller):** [BIPED_ISM-master.zip]({{ '/assets/files/BIPED_ISM-master.zip' | relative_url }}). For personal, educational and non-commercial use only; see the LICENSE file inside.
+- **Simulation and earlier code:** available on [GitHub](https://github.com/bryanvas-cpu/Ashsish_Biped).
 
 ## Acknowledgments
 
 - Design, Software, Hardware, Electronics: me
 - Funding: IIT Dhanbad
-
-## What’s Next?
-
-A lot of cool stuff.
-- Completion of hardware
-- Tuning and Testing
